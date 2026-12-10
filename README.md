@@ -27,10 +27,10 @@ A powerful media library and file picker component for Laravel Livewire. Support
 
 ## Requirements
 
-- PHP 8.2+
-- Laravel 11.x, 12.x, or 13.x
+- PHP 8.3+
+- Laravel 12.x or 13.x
 - Livewire 3.x or 4.x
-- [`plank/laravel-mediable`](https://github.com/plank/laravel-mediable) ^6.0 — installed automatically
+- [`plank/laravel-mediable`](https://github.com/plank/laravel-mediable) ^7.0 — installed automatically
 
 ## Installation
 
@@ -277,6 +277,8 @@ FILE_PICKER_DIRECTORY=media
 ```
 
 > **Using a non-public disk?** Plank's `mediable.allowed_disks` config defaults to `['public']`. Publish Plank's config (`php artisan vendor:publish --tag=mediable-config`) and add your disk to `allowed_disks`.
+>
+> Plank 7 also sanitizes uploaded SVGs, blocks executable extensions (e.g. `.php`) and only allows `https` remote URLs (private IPs are rejected) by default. Adjust `forbidden_extensions`, `allowed_remote_schemes` and `file_sanitizers` in Plank's config if you need different behaviour.
 
 ### Custom driver
 
