@@ -6,31 +6,31 @@ A powerful media library and file picker component for Laravel Livewire. Support
 
 ## Features
 
-- 📁 **All file types** — images, videos, audio, documents, spreadsheets, presentations, archives, code
-- 🎨 **Clean, themeable UI** — fully recolorable through config, with a responsive sheet-style detail panel on tablet/mobile
-- 🔍 **Search & filter** — by file type, folder, tag, or favorite
-- 📤 **Drag & drop + paste** — drop files in, or paste straight from the clipboard
-- 🚨 **Upload error reporting** — per-file validation messages, browser-side failures (413/network) surface in the same toast
-- ✅ **Single / multiple selection** — with a configurable `max_files`
-- 🗑️ **Trash & restore** — soft-delete with retention-based pruning
-- 🔁 **Replace file** — swap the file behind a media row without changing its ID
-- 🪪 **Hash & duplicate detection** — SHA-256 dedup with `reuse`, `reject`, or `allow` strategies
-- ⭐ **Favorites, 🏷️ tags, 📂 folders** — organize without inventing your own taxonomy
-- ✏️ **Inline editing** — rename and edit alt text without leaving the picker
-- 👤 **Ownership tracking** — auto-record `user_id`, optionally scope per user
-- 📊 **Storage quotas** — global and per-user
-- 📈 **Statistics API** — counts, sizes, by-type via `FilePicker::getStats()`
-- 📥 **Downloads** — single files or bulk ZIP
-- 🛠️ **Console commands** — `file-picker:prune-trash`, `file-picker:prune-orphans`, `file-picker:stats`
-- 🎯 **Form integration** — Livewire components and traditional HTML forms
-- ♿ **Accessible** — keyboard nav, focus management, Esc to close
+- 📁 **All file types**: images, videos, audio, documents, spreadsheets, presentations, archives, code
+- 🎨 **Clean, themeable UI**: fully recolorable through config, with a responsive sheet-style detail panel on tablet/mobile
+- 🔍 **Search & filter**: by file type, folder, tag, or favorite
+- 📤 **Drag & drop + paste**: drop files in, or paste straight from the clipboard
+- 🚨 **Upload error reporting**: per-file validation messages, browser-side failures (413/network) surface in the same toast
+- ✅ **Single / multiple selection**: with a configurable `max_files`
+- 🗑️ **Trash & restore**: soft-delete with retention-based pruning
+- 🔁 **Replace file**: swap the file behind a media row without changing its ID
+- 🪪 **Hash & duplicate detection**: SHA-256 dedup with `reuse`, `reject`, or `allow` strategies
+- ⭐ **Favorites, 🏷️ tags, 📂 folders**: organize without inventing your own taxonomy
+- ✏️ **Inline editing**: rename and edit alt text without leaving the picker
+- 👤 **Ownership tracking**: auto-record `user_id`, optionally scope per user
+- 📊 **Storage quotas**: global and per-user
+- 📈 **Statistics API**: counts, sizes, by-type via `FilePicker::getStats()`
+- 📥 **Downloads**: single files or bulk ZIP
+- 🛠️ **Console commands**: `file-picker:prune-trash`, `file-picker:prune-orphans`, `file-picker:stats`
+- 🎯 **Form integration**: Livewire components and traditional HTML forms
+- ♿ **Accessible**: keyboard nav, focus management, Esc to close
 
 ## Requirements
 
 - PHP 8.3+
 - Laravel 12.x or 13.x
 - Livewire 3.x or 4.x
-- [`plank/laravel-mediable`](https://github.com/plank/laravel-mediable) ^7.0 — installed automatically
+- [`plank/laravel-mediable`](https://github.com/plank/laravel-mediable) ^7.0 - installed automatically
 
 ## Installation
 
@@ -39,7 +39,7 @@ composer require anil/file-picker
 php artisan file-picker:install
 ```
 
-`file-picker:install` publishes `config/file-picker.php` and runs an **additive** migration that adds the columns the package needs (`folder`, `tags`, `is_favorite`, `hash`, `width`, `height`, `duration`, `user_id`, `download_count`, `custom_properties`, `deleted_at`) to Plank's existing `media` table. CSS/JS are served via a built-in route — nothing to publish, nothing to compile.
+`file-picker:install` publishes `config/file-picker.php` and runs an **additive** migration that adds the columns the package needs (`folder`, `tags`, `is_favorite`, `hash`, `width`, `height`, `duration`, `user_id`, `download_count`, `custom_properties`, `deleted_at`) to Plank's existing `media` table. CSS/JS are served via a built-in route - nothing to publish, nothing to compile.
 
 ### Install command flags
 
@@ -129,10 +129,10 @@ class PostForm extends Component
 <form id="my-form" action="/posts" method="POST">
     @csrf
 
-    {{-- Single file — populates a hidden input --}}
+    {{-- Single file - populates a hidden input --}}
     <livewire:file-picker input-name="featured_image" form-id="my-form" />
 
-    {{-- Multiple files — auto-submit form after selection --}}
+    {{-- Multiple files - auto-submit form after selection --}}
     <livewire:file-picker
         input-name="gallery[]"
         :multiple="true"
@@ -212,9 +212,9 @@ Each item in `selected` is an object with `id`, `url`, `filename`, `size`, `exte
 
 ### Livewire events
 
-Two events fire whenever the selection changes — pick the one that fits your handler shape:
+Two events fire whenever the selection changes - pick the one that fits your handler shape:
 
-**`filesSelected`** — named arguments, easiest for typed signatures:
+**`filesSelected`** - named arguments, easiest for typed signatures:
 
 ```php
 #[On('filesSelected')]
@@ -226,7 +226,7 @@ public function onFilesSelected(array $selected, string $inputName): void
 }
 ```
 
-**`file-picker-selected`** — single array payload with the full picker context:
+**`file-picker-selected`** - single array payload with the full picker context:
 
 ```php
 #[On('file-picker-selected')]
@@ -243,24 +243,24 @@ public function onFilePickerSelected(array $payload): void
 
 Upload problems are surfaced to the UI at three levels:
 
-1. **Server-side validation** (size, mime type) — failures render as a toast plus a per-file list (`{filename}: {message}`).
-2. **Per-file driver failures** — `DuplicateMediaException`, `StorageQuotaExceededException`, `UploadFailedException`, or any other `Throwable` thrown by the driver are aggregated into the toast (e.g. *"2 uploaded, 1 failed"*).
-3. **Browser-side failures** — the bundled JS listens for `livewire-upload-error` and forwards the HTTP status:
+1. **Server-side validation** (size, mime type) - failures render as a toast plus a per-file list (`{filename}: {message}`).
+2. **Per-file driver failures** - `DuplicateMediaException`, `StorageQuotaExceededException`, `UploadFailedException`, or any other `Throwable` thrown by the driver are aggregated into the toast (e.g. *"2 uploaded, 1 failed"*).
+3. **Browser-side failures** - the bundled JS listens for `livewire-upload-error` and forwards the HTTP status:
     - `413` → *"the file is larger than the server allows"*
     - `422` → *"the file did not pass validation"*
     - other status codes → generic *"Upload failed (HTTP …)"*
 
-Error toasts are sticky — dismiss with the `×` button or any new upload action.
+Error toasts are sticky - dismiss with the `×` button or any new upload action.
 
 To push your own error into the toast (e.g. from a custom driver):
 
 ```php
-$this->setUploadError('Quota exceeded — contact your administrator.');
+$this->setUploadError('Quota exceeded - contact your administrator.');
 ```
 
 ## Tablet & Mobile
 
-The library tab uses a side-by-side layout on desktop (≥1025px) with the **Attachment Details** panel always visible. On tablet/mobile (≤1024px), the panel becomes a right-side sheet that's closed by default — tapping a thumbnail just selects it.
+The library tab uses a side-by-side layout on desktop (≥1025px) with the **Attachment Details** panel always visible. On tablet/mobile (≤1024px), the panel becomes a right-side sheet that's closed by default - tapping a thumbnail just selects it.
 
 To open the details sheet on touch devices, tap the **edit icon** that sits next to the selection checkbox on each item. It promotes the item to the active selection (without toggling existing selections off) and slides the sheet in. The icon is hidden on desktop where the sidebar is always inline. Rename it via the `texts.view_details` config key (or the published lang file).
 
@@ -268,7 +268,7 @@ To open the details sheet on touch devices, tap the **edit icon** that sits next
 
 ### Plank driver (default)
 
-Built on top of [`plank/laravel-mediable`](https://github.com/plank/laravel-mediable) — installed automatically. The bundled `FilePickerMedia` model extends Plank's `Media` and the install migration adds the extra columns to Plank's existing `media` table.
+Built on top of [`plank/laravel-mediable`](https://github.com/plank/laravel-mediable) - installed automatically. The bundled `FilePickerMedia` model extends Plank's `Media` and the install migration adds the extra columns to Plank's existing `media` table.
 
 ```env
 FILE_PICKER_DRIVER=plank

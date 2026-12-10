@@ -48,7 +48,7 @@ final class PruneTrashCommand extends Command
         $this->info("Found {$count} trashed items older than {$days} days.");
 
         if ((bool) $this->option('dry-run')) {
-            $this->warn('Dry run — nothing was deleted.');
+            $this->warn('Dry run - nothing was deleted.');
 
             return self::SUCCESS;
         }

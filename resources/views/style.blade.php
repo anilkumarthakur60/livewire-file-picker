@@ -1,7 +1,7 @@
 @push('styles')
 <style>
     /* ===================================================================
-       FILE PICKER — DYNAMIC DESIGN TOKENS (from config/file-picker.php)
+       FILE PICKER - DYNAMIC DESIGN TOKENS (from config/file-picker.php)
        =================================================================== */
     .fp-component {
         /* Brand Colors */

@@ -13,7 +13,7 @@ final class InstallCommand extends Command
                             {--force : Overwrite existing published files}
                             {--no-migrate : Skip running migrations}
                             {--views : Also publish views (for customisation)}
-                            {--assets : Also publish CSS/JS assets to public/ (not required — served via route)}
+                            {--assets : Also publish CSS/JS assets to public/ (not required - served via route)}
                             {--lang : Also publish language files}';
 
     protected $description = 'Install the Livewire File Picker package (publish config, run migrations)';
@@ -148,6 +148,6 @@ final class InstallCommand extends Command
         $this->line('  Optional publishes:');
         $this->line('    <fg=yellow>--views</>   Publish blade views to customise the UI');
         $this->line('    <fg=yellow>--lang</>    Publish language files to override text');
-        $this->line('    <fg=yellow>--assets</>  Publish CSS/JS to public/ (not required — served via route by default)');
+        $this->line('    <fg=yellow>--assets</>  Publish CSS/JS to public/ (not required - served via route by default)');
     }
 }

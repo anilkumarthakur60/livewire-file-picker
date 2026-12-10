@@ -71,7 +71,7 @@ class FilePicker extends Component
     /** Library view mode: 'library' (active) or 'trash' */
     public string $viewMode = 'library';
 
-    /** Currently focused trashed item (sidebar preview only — never form-bound) */
+    /** Currently focused trashed item (sidebar preview only - never form-bound) */
     public ?int $activeTrashId = null;
 
     // =====================================================================

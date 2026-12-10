@@ -14,7 +14,7 @@ return [
     |
     | Supported: "plank" (default), or any class implementing MediaDriverInterface.
     |
-    | "plank" — Built on top of plank/laravel-mediable. Wraps Plank's Media model
+    | "plank" - Built on top of plank/laravel-mediable. Wraps Plank's Media model
     |           with extra columns (folder, tags, favorites, alt, hash, etc.) via
     |           an additive migration. Set 'driver' to the FQCN of a custom driver
     |           class to use a different backend.
@@ -134,7 +134,7 @@ return [
         // Show upload date in item info
         'show_date' => true,
 
-        // Theme colors — fully customizable
+        // Theme colors - fully customizable
         'colors' => [
             'primary'       => '#0073aa',
             'primary_hover' => '#005a87',
@@ -147,13 +147,13 @@ return [
         'font_family'   => "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
         'border_radius' => 8, // px
 
-        // Grid layout — columns per breakpoint
+        // Grid layout - columns per breakpoint
         'grid_columns_xs' => 2, // < 480px
         'grid_columns_sm' => 3, // 481–768px
         'grid_columns_md' => 4, // 769–1024px
         'grid_columns'    => 6, // 1025–1535px (large / default desktop)
         'grid_columns_xl' => 8, // ≥ 1536px (extra large)
-        'grid_gap'        => 14, // px — gap between grid items
+        'grid_gap'        => 14, // px - gap between grid items
 
         // Sidebar
         'sidebar_width' => 300, // px
@@ -164,11 +164,11 @@ return [
         'z_index'          => 9999,
 
         // Upload area
-        'upload_preview_size'    => 120, // px — thumbnail size in upload preview grid
-        'upload_area_max_height' => 400, // px — max height of upload pending area before scroll
+        'upload_preview_size'    => 120, // px - thumbnail size in upload preview grid
+        'upload_area_max_height' => 400, // px - max height of upload pending area before scroll
 
         // Filter types shown in dropdown. Set to null to auto-detect from FileType enum.
-        // Example: ['image', 'video', 'document'] — only these types appear in filter.
+        // Example: ['image', 'video', 'document'] - only these types appear in filter.
         'filter_types' => [
             'image',
             'document',
@@ -228,9 +228,9 @@ return [
     | already exists, the strategy decides what to do.
     |
     | Strategies:
-    |   'reuse'  — Return the existing media record (no new upload).
-    |   'reject' — Throw a DuplicateMediaException.
-    |   'allow'  — Create a new record anyway (no deduplication).
+    |   'reuse'  - Return the existing media record (no new upload).
+    |   'reject' - Throw a DuplicateMediaException.
+    |   'allow'  - Create a new record anyway (no deduplication).
     |
     */
 
@@ -248,7 +248,7 @@ return [
     | permanently removed. Files on disk are retained until force-deleted or
     | pruned via the `file-picker:prune-trash` console command.
     |
-    | 'retention_days' — How many days trashed items are kept before being
+    | 'retention_days' - How many days trashed items are kept before being
     |                    eligible for the prune command. Set 0 to disable
     |                    automatic pruning.
     |
@@ -281,8 +281,8 @@ return [
     |--------------------------------------------------------------------------
     |
     | Cap total storage usage in BYTES. 0 disables the cap.
-    |   'global'   — across all media records.
-    |   'per_user' — per authenticated user (requires user_id).
+    |   'global'   - across all media records.
+    |   'per_user' - per authenticated user (requires user_id).
     |
     */
 

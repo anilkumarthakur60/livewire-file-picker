@@ -1,5 +1,5 @@
 /* ===================================================================
-   LIVEWIRE FILE PICKER — PREMIUM UI
+   LIVEWIRE FILE PICKER - PREMIUM UI
    =================================================================== */
 
 /* -------------------------------------------------------------------
@@ -280,7 +280,7 @@
    6. TOOLBAR
    ------------------------------------------------------------------- */
 
-/* Outer wrapper — stacked rows */
+/* Outer wrapper - stacked rows */
 .fp-toolbar {
     display: flex;
     flex-direction: column;
@@ -471,7 +471,7 @@
     flex-shrink: 0;
 }
 
-/* ── Shared input token — all controls same height ──────────────── */
+/* ── Shared input token - all controls same height ──────────────── */
 .fp-select,
 .fp-toolbar-text-input,
 .fp-toolbar-date-input {
@@ -772,7 +772,7 @@
    8. UPLOAD AREA
    ------------------------------------------------------------------- */
 
-/* Full upload region — flex column with sticky action bar at bottom */
+/* Full upload region - flex column with sticky action bar at bottom */
 .fp-upload-area {
     flex: 1;
     display: flex;
@@ -1407,7 +1407,7 @@
     background: #fde68a;
 }
 
-/* Edit / Details button — tablet & mobile only */
+/* Edit / Details button - tablet & mobile only */
 .fp-item-edit {
     display: none;
     position: absolute;
@@ -1836,7 +1836,7 @@
 }
 
 .fp-sidebar-body {
-    /* Acts as a single grouped container — overflow handling kicks in on mobile drawer */
+    /* Acts as a single grouped container - overflow handling kicks in on mobile drawer */
     display: contents;
 }
 
@@ -2641,7 +2641,7 @@
     }
 
     .fp-pagination-info {
-        display: none; /* keep just the controls — info clutters tiny screens */
+        display: none; /* keep just the controls - info clutters tiny screens */
     }
 
     .fp-pagination {
