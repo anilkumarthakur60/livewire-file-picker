@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-10
+
 ### Changed
 - **BREAKING:** Minimum requirements raised to PHP 8.3 and Laravel 12 (Laravel 11 and PHP 8.2 are dropped). `plank/laravel-mediable` is now `^7.0`, which needs PHP 8.3+ and Laravel 12+. Plank 7 sanitizes SVG uploads, forbids executable extensions and restricts remote URLs by default — see [Plank's changelog](https://github.com/plank/laravel-mediable/blob/master/CHANGELOG.md#700).
 - CI now tests only supported Laravel versions (12, 13) on PHP 8.3–8.5, and its auto-commit step only commits PHP files.
