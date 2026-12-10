@@ -60,6 +60,7 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: 'Fix code style'
+          file_pattern: '*.php'
 
       - name: Run PHPStan
         if: matrix.php == '8.5' && matrix.laravel == '13' && matrix.dependency-version == 'prefer-stable'
